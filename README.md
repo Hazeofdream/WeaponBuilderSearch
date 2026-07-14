@@ -24,9 +24,8 @@ When a slot has many compatible parts — especially with weapon/content mods �
 
 ## Installation
 
-1. Install [BepInEx for SPT](https://hub.sp-tarkov.com/files/file/2-bepinex/)
-2. Drop `maschine-WeaponBuilderSearch.dll` into `BepInEx/plugins/`
-3. Start the game
+1. Drop `maschine-WeaponBuilderSearch.dll` into `BepInEx/plugins/`
+2. Start the game
 
 **Client-side only** — no server install required.
 
