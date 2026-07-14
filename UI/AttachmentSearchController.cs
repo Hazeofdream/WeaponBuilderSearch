@@ -74,6 +74,7 @@ namespace WeaponBuilderSearch.UI
             var font = FindUIFont(menu.transform);
 
             _searchRoot = new GameObject("AttachmentSearchField");
+            _searchRoot.SetActive(false);
             _searchRoot.transform.SetParent(menu.transform, false);
             _searchRoot.transform.SetAsLastSibling();
 
@@ -132,21 +133,23 @@ namespace WeaponBuilderSearch.UI
             var targetWidth = GetDropdownContentWidth(menu) * 0.5f;
             var left = GetLeftOffset(menu.RectTransform, items, -5f);
             var scrollActive = menu.GetComponent<ScrollRect>() != null;
+            var above = Plugin.BarPosition.Value == SearchBarPosition.AboveAttachments;
 
-            rootRect.anchorMin = new Vector2(0f, 0f);
-            rootRect.anchorMax = new Vector2(0f, 0f);
+            var anchor = above ? new Vector2(0f, 1f) : new Vector2(0f, 0f);
+            rootRect.anchorMin = anchor;
+            rootRect.anchorMax = anchor;
             rootRect.sizeDelta = new Vector2(targetWidth, 36f);
 
             if (scrollActive)
             {
-                rootRect.pivot = new Vector2(0f, 0f);
-                rootRect.anchoredPosition = new Vector2(left, 0f);
+                rootRect.pivot = above ? new Vector2(0f, 1f) : new Vector2(0f, 0f);
             }
             else
             {
-                rootRect.pivot = new Vector2(0f, 1f);
-                rootRect.anchoredPosition = new Vector2(left, 0f);
+                rootRect.pivot = above ? new Vector2(0f, 0f) : new Vector2(0f, 1f);
             }
+
+            rootRect.anchoredPosition = new Vector2(left, 0f);
         }
 
         private static float GetLeftOffset(RectTransform menu, RectTransform items, float adjust)
