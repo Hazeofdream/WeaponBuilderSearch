@@ -8,7 +8,7 @@
     <Company>https://github.com/maschine34675/WeaponBuilderSearch</Company>
     <AssemblyName>maschine-WeaponBuilderSearch</AssemblyName>
     <Copyright></Copyright>
-    <AssemblyVersion>1.1.0</AssemblyVersion>
+    <AssemblyVersion>2.0.0</AssemblyVersion>
     <FileVersion>$(AssemblyVersion)</FileVersion>
     <Version>$(AssemblyVersion)</Version>
     <LangVersion>latest</LangVersion>

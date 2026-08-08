@@ -1,8 +1,6 @@
 using EFT.UI.DragAndDrop;
 using EFT.UI.WeaponModding;
-using HarmonyLib;
 using System.Collections.Generic;
-using System.Reflection;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -11,15 +9,6 @@ namespace WeaponBuilderSearch.UI
 {
     internal sealed class AttachmentSearchController : MonoBehaviour
     {
-        private static readonly FieldInfo ItemsContainerField =
-            AccessTools.Field(typeof(DropDownMenu), "_itemsContainer");
-
-        private static readonly FieldInfo NoneItemContainerField =
-            AccessTools.Field(typeof(DropDownMenu), "_noneItemContainer");
-
-        private static readonly MethodInfo RepositionMethod =
-            AccessTools.Method(typeof(DropDownMenu), "method_1");
-
         private readonly List<ItemView> _itemViews = new List<ItemView>();
         private TMP_InputField _searchField;
         private GameObject _searchRoot;
@@ -30,7 +19,7 @@ namespace WeaponBuilderSearch.UI
             _menu = menu;
             _itemViews.Clear();
 
-            var container = (RectTransform)ItemsContainerField.GetValue(menu);
+            var container = menu._itemsContainer;
             for (var i = 0; i < container.childCount; i++)
             {
                 var view = container.GetChild(i).GetComponent<ItemView>();
@@ -129,7 +118,7 @@ namespace WeaponBuilderSearch.UI
             _searchRoot.transform.SetAsLastSibling();
 
             var rootRect = _searchRoot.GetComponent<RectTransform>();
-            var items = (RectTransform)ItemsContainerField.GetValue(menu);
+            var items = menu._itemsContainer;
             var targetWidth = GetDropdownContentWidth(menu) * 0.5f;
             var left = GetLeftOffset(menu.RectTransform, items, -5f);
             var scrollActive = menu.GetComponent<ScrollRect>() != null;
@@ -164,8 +153,8 @@ namespace WeaponBuilderSearch.UI
 
         private static float GetDropdownContentWidth(DropDownMenu menu)
         {
-            var items = (RectTransform)ItemsContainerField.GetValue(menu);
-            var none = (RectTransform)NoneItemContainerField.GetValue(menu);
+            var items = menu._itemsContainer;
+            var none = menu._noneItemContainer;
             var menuRect = menu.RectTransform;
 
             return Mathf.Max(
@@ -198,8 +187,8 @@ namespace WeaponBuilderSearch.UI
                 view.gameObject.SetActive(visible);
             }
 
-            if (_menu != null && _menu.Open && RepositionMethod != null)
-                RepositionMethod.Invoke(_menu, null);
+            if (_menu != null && _menu.Open)
+                _menu.UpdatePosition();
         }
 
         private static TMP_FontAsset FindUIFont(Transform root)
